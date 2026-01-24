@@ -25,13 +25,13 @@ const social: Social = [
   {
     name: "GitHub",
     icon: "github",
-    link: "https://github.com/hamzatahir",
+    link: "https://github.com/codewithhamza-byte",
     essential: true,
   },
   {
     name: "LinkedIn",
     icon: "linkedin",
-    link: "https://www.linkedin.com/in/hamzatahir",
+    link: "https://www.linkedin.com/in/muhammad-hamza-tahir/",
     essential: true,
   },
   {
