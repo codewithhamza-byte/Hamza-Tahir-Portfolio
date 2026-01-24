@@ -16,7 +16,7 @@ export const ThemeToggle: React.FC = () => {
 
   useEffect(() => {
     setCurrentTheme(document.documentElement.getAttribute("data-theme") || "light");
-  }, [theme]);
+  }, []);
 
   const icon = currentTheme === "dark" ? "light" : "dark";
   const nextTheme = currentTheme === "light" ? "dark" : "light";

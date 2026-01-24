@@ -73,7 +73,7 @@ export const Skills = () => {
             </Text>
             {skillCategories.map((category, categoryIndex) => (
               <Column key={category.title} fillWidth gap="16">
-                <Text variant="heading-default-s" onBackground="neutral-strong" weight="600">
+                <Text variant="heading-default-s" onBackground="neutral-strong" weight="default">
                   {category.title}
                 </Text>
                 <Row fillWidth gap="16" wrap>
@@ -98,15 +98,14 @@ export const Skills = () => {
                           <Text
                             variant="body-default-s"
                             onBackground="neutral-strong"
-                            weight="600"
-                            horizontal="center"
+                            weight="default"
                           >
                             {skill.name}
                           </Text>
                           <Text
                             variant="label-default-s"
                             onBackground={getLevelColor(skill.level)}
-                            weight="500"
+                            weight="default"
                           >
                             {skill.level}
                           </Text>
