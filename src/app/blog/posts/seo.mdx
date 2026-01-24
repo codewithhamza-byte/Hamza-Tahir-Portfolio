@@ -1,23 +1,182 @@
 ---
-title: "SEO settings for Magic Portfolio"
-summary: "Manage your Magic Portfolio's SEO settings."
-publishedAt: "2025-04-14"
-tag: "Magic Portfolio"
+title: "SEO Best Practices for WordPress Websites"
+summary: "Comprehensive guide to optimizing WordPress sites for search engines and improving organic traffic."
+publishedAt: "2024-08-01"
+tag: "WordPress SEO"
 ---
 
-## Meta tags
+## Introduction
 
-Magic Portfolio automatically generates meta- and open graph tags for your pages based on the `content.js` file.
+Search Engine Optimization (SEO) is crucial for driving organic traffic to your WordPress website. With proper implementation, you can significantly improve your search rankings and attract more visitors. This guide covers essential SEO practices specifically tailored for WordPress websites.
 
-## Schema
+## On-Page SEO Fundamentals
 
-Magic Portfolio automatically generates schema tags for your pages based on the `content.js` file.
+### Title Tags and Meta Descriptions
+Every page needs compelling, keyword-rich titles and descriptions:
 
-## Open Graph image
+```php
+// In your theme's functions.php
+function custom_seo_meta_tags() {
+    if (is_single() || is_page()) {
+        $title = get_the_title();
+        $description = get_the_excerpt();
+        
+        echo '<meta name="description" content="' . esc_attr($description) . '" />';
+        echo '<title>' . esc_html($title) . ' | ' . get_bloginfo('name') . '</title>';
+    }
+}
+add_action('wp_head', 'custom_seo_meta_tags');
+```
 
-Social sharing images (open-graph and twitter) are automatically generated with `next/og`.
+### Heading Structure
+Use proper heading hierarchy (H1, H2, H3) to structure your content:
 
-<Feedback
+- H1: Main page title (only one per page)
+- H2: Major sections
+- H3: Subsections
+- H4+: Further subsections
+
+### URL Structure
+Create clean, descriptive URLs:
+- Good: `/wordpress-seo-best-practices/`
+- Bad: `/?p=123`
+
+Use custom permalinks in WordPress settings.
+
+## Technical SEO
+
+### XML Sitemap
+Generate and submit XML sitemaps:
+
+```php
+// Using Yoast SEO plugin (recommended)
+add_filter('wpseo_sitemap_index', 'custom_sitemap_index');
+```
+
+### Robots.txt
+Create a proper robots.txt file:
+
+```
+User-agent: *
+Allow: /
+
+Sitemap: https://yourdomain.com/sitemap.xml
+```
+
+### Page Speed Optimization
+- Use caching plugins (WP Rocket, W3 Total Cache)
+- Optimize images automatically
+- Minify CSS and JavaScript
+- Enable GZIP compression
+
+## Content Optimization
+
+### Keyword Research
+Use tools like Google Keyword Planner, Ahrefs, or SEMrush to find relevant keywords.
+
+### Content Quality
+- Write comprehensive, valuable content
+- Use long-tail keywords naturally
+- Include internal and external links
+- Optimize images with alt text
+
+### Mobile Optimization
+Ensure your WordPress theme is responsive and mobile-friendly.
+
+## WordPress-Specific SEO
+
+### SEO Plugins
+Essential plugins for WordPress SEO:
+
+- **Yoast SEO**: Comprehensive SEO management
+- **Rank Math**: User-friendly alternative to Yoast
+- **SEOPress**: Lightweight SEO plugin
+
+### Schema Markup
+Implement structured data for rich snippets:
+
+```php
+// Add JSON-LD schema
+function add_json_ld_schema() {
+    if (is_single()) {
+        $schema = array(
+            "@context" => "https://schema.org",
+            "@type" => "Article",
+            "headline" => get_the_title(),
+            "author" => array(
+                "@type" => "Person",
+                "name" => get_the_author()
+            ),
+            "datePublished" => get_the_date('c'),
+            "dateModified" => get_the_modified_date('c')
+        );
+        echo '<script type="application/ld+json">' . json_encode($schema) . '</script>';
+    }
+}
+add_action('wp_head', 'add_json_ld_schema');
+```
+
+## Local SEO (for Local Businesses)
+
+### Google My Business
+Claim and optimize your Google My Business listing.
+
+### Local Schema
+Add local business schema markup.
+
+### Local Keywords
+Include location-based keywords in content and meta tags.
+
+## Monitoring and Analytics
+
+### Google Analytics
+Install Google Analytics to track visitor behavior:
+
+```php
+// Add Google Analytics code
+function add_google_analytics() {
+    ?>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_TRACKING_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'GA_TRACKING_ID');
+    </script>
+    <?php
+}
+add_action('wp_head', 'add_google_analytics');
+```
+
+### Google Search Console
+Submit your sitemap and monitor indexing status.
+
+### Performance Monitoring
+Use tools like Google PageSpeed Insights and GTmetrix.
+
+## Common SEO Mistakes to Avoid
+
+1. **Keyword Stuffing**: Don't overuse keywords unnaturally
+2. **Duplicate Content**: Ensure unique content across pages
+3. **Broken Links**: Regularly check for and fix broken internal/external links
+4. **Slow Loading**: Optimize for fast loading times
+5. **Poor Mobile Experience**: Test and optimize for mobile devices
+
+## Advanced SEO Techniques
+
+### Internal Linking Strategy
+Create a logical internal linking structure to distribute link equity.
+
+### Content Marketing
+Regularly publish high-quality, SEO-optimized content.
+
+### Link Building
+Earn high-quality backlinks through content marketing and outreach.
+
+## Conclusion
+
+WordPress SEO is an ongoing process that requires consistent effort and monitoring. By implementing these best practices, you'll create a strong foundation for organic search success. Remember to stay updated with the latest SEO trends and algorithm changes, and regularly audit your site's performance to identify areas for improvement.
     icon
     marginBottom="16"
     description={<>
