@@ -1,15 +1,15 @@
-import { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
+import type { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
-  firstName: "Selene",
-  lastName: "Yu",
-  name: `Selene Yu`,
-  role: "Design Engineer",
+  firstName: "Hamza",
+  lastName: "Tahir",
+  name: "Hamza Tahir",
+  role: "Full Stack Developer",
   avatar: "/images/avatar.jpg",
   email: "example@gmail.com",
-  location: "Asia/Jakarta", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
-  languages: ["English", "Bahasa"], // optional: Leave the array empty if you don't want to display languages
+  location: "Asia/Karachi", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
+  languages: ["English", "Urdu"], // optional: Leave the array empty if you don't want to display languages
 };
 
 const newsletter: Newsletter = {
@@ -60,7 +60,7 @@ const home: Home = {
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Building bridges between design and code</>,
+  headline: <>Crafting Digital Experiences with Code</>,
   featured: {
     display: true,
     title: (
@@ -76,7 +76,7 @@ const home: Home = {
   },
   subline: (
     <>
-    I'm Selene, a design engineer at <Text as="span" size="xl" weight="strong">ONCE UI</Text>, where I craft intuitive <br /> user experiences. After hours, I build my own projects.
+    I'm Hamza, a full stack developer specializing in WordPress and Shopify store development, with expertise in Hydrogen, Oxygen, and React.
 </>
   ),
 };
@@ -102,9 +102,7 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        Selene is a Jakarta-based design engineer with a passion for transforming complex challenges
-        into simple, elegant design solutions. Her work spans digital interfaces, interactive
-        experiences, and the convergence of design and technology.
+        Hamza is a Pakistan-based full stack developer with over 5 years of experience in WordPress and Shopify store development, including Hydrogen and Oxygen services, and React.
       </>
     ),
   },
@@ -113,42 +111,30 @@ const about: About = {
     title: "Work Experience",
     experiences: [
       {
-        company: "FLY",
-        timeframe: "2022 - Present",
-        role: "Senior Design Engineer",
+        company: "Freelance",
+        timeframe: "2021 - Present",
+        role: "Full Stack Developer",
         achievements: [
-          <>
-            Redesigned the UI/UX for the FLY platform, resulting in a 20% increase in user
-            engagement and 30% faster load times.
-          </>,
-          <>
-            Spearheaded the integration of AI tools into design workflows, enabling designers to
-            iterate 50% faster.
-          </>,
+          "Developed and customized WordPress websites and Shopify stores for various clients, improving user experience and conversion rates.",
+          "Built e-commerce solutions using Shopify Hydrogen and Oxygen, integrating React for dynamic frontends.",
         ],
         images: [
           // optional: leave the array empty if you don't want to display images
           {
             src: "/images/projects/project-01/cover-01.jpg",
-            alt: "Once UI Project",
+            alt: "Project image",
             width: 16,
             height: 9,
           },
         ],
       },
       {
-        company: "Creativ3",
-        timeframe: "2018 - 2022",
-        role: "Lead Designer",
+        company: "Tech Solutions Inc.",
+        timeframe: "2019 - 2021",
+        role: "Web Developer",
         achievements: [
-          <>
-            Developed a design system that unified the brand across multiple platforms, improving
-            design consistency by 40%.
-          </>,
-          <>
-            Led a cross-functional team to launch a new product line, contributing to a 15% increase
-            in overall company revenue.
-          </>,
+          "Led development of multiple Shopify stores, utilizing Liquid templates and custom apps.",
+          "Implemented React components for enhanced interactivity in web applications.",
         ],
         images: [],
       },
@@ -173,14 +159,18 @@ const about: About = {
     title: "Technical skills",
     skills: [
       {
-        title: "Figma",
+        title: "WordPress",
         description: (
-          <>Able to prototype in Figma with Once UI with unnatural speed.</>
+          <>Expert in WordPress development, themes, plugins, and custom solutions.</>
         ),
         tags: [
           {
-            name: "Figma",
-            icon: "figma",
+            name: "WordPress",
+            icon: "wordpress",
+          },
+          {
+            name: "PHP",
+            icon: "php",
           },
         ],
         // optional: leave the array empty if you don't want to display images
@@ -200,22 +190,22 @@ const about: About = {
         ],
       },
       {
-        title: "Next.js",
+        title: "Shopify",
         description: (
-          <>Building next gen apps with Next.js + Once UI + Supabase.</>
+          <>Proficient in Shopify store development, including Hydrogen and Oxygen services.</>
         ),
         tags: [
           {
-            name: "JavaScript",
-            icon: "javascript",
+            name: "Shopify",
+            icon: "shopify",
           },
           {
-            name: "Next.js",
-            icon: "nextjs",
+            name: "Hydrogen",
+            icon: "react",
           },
           {
-            name: "Supabase",
-            icon: "supabase",
+            name: "Oxygen",
+            icon: "cloud",
           },
         ],
         // optional: leave the array empty if you don't want to display images
@@ -227,6 +217,23 @@ const about: About = {
             height: 9,
           },
         ],
+      },
+      {
+        title: "React",
+        description: (
+          <>Building dynamic user interfaces with React and related technologies.</>
+        ),
+        tags: [
+          {
+            name: "React",
+            icon: "react",
+          },
+          {
+            name: "JavaScript",
+            icon: "javascript",
+          },
+        ],
+        images: [],
       },
     ],
   },
