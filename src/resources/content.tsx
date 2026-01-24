@@ -70,7 +70,7 @@ const home: Home = {
   },
   subline: (
     <>
-    I'm Hamza, a full stack developer specializing in WordPress and Shopify store development, with expertise in Hydrogen, Oxygen, and React.
+    I'm Hamza, a full stack developer specializing in WordPress and Shopify store development, with expertise in Hydrogen, Oxygen, and React. I create high-performance, scalable web solutions that drive business growth.
 </>
   ),
 };
@@ -89,7 +89,7 @@ const about: About = {
   },
   calendar: {
     display: true,
-    link: "https://cal.com",
+    link: "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ24ac6LDyiErf-zf6JSGC5W7kLvpL1O2HOWd-iuExnsADWa4tjQnKMYt3RE8mNwrXkCdd6yjYRb",
   },
   intro: {
     display: true,

@@ -7,4 +7,6 @@ export { RouteGuard } from "@/components/RouteGuard";
 export { Providers } from "@/components/Providers";
 export { ScrollToHash } from "@/components/ScrollToHash";
 export { ThemeToggle } from "@/components/ThemeToggle";
+export { Skills } from "@/components/Skills";
+export { CallToAction } from "@/components/CallToAction";
 export { CustomMDX } from "@/components/mdx";
